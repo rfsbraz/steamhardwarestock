@@ -30,8 +30,8 @@ const COPY = {
     description: 'Is the Steam Machine in stock? Track the waitlist and reservation status in all 31 countries Steam sells it, with local prices. Free restock alert.'
   },
   '/steam-deck': {
-    title: 'Is the Steam Deck in Stock? OLED and LCD Stock by Country',
-    description: 'Steam Deck OLED and LCD stock in the 31 countries Steam sells it, checked every 10 minutes. In stock in 1 of 31 at the last check. Free restock alert.'
+    title: 'Steam Deck Stock Tracker: Available Countries and Restocks',
+    description: 'Where can you buy a Steam Deck right now? Live OLED and LCD stock in the 31 countries Steam sells it, every recorded restock, and a free restock alert.'
   },
   '/steam-controller': {
     title: 'Steam Controller Tracker: Stock and Reservations by Region',
@@ -91,7 +91,7 @@ test('round 1 leaves H1, body counts and country titles as they were', () => {
   assert.equal(page('/steam-frame/de').title, 'Steam Frame Stock in Germany: Out of stock');
 });
 
-test('the Steam Deck main page uses the live sold-in title and description', () => {
+test('the Steam Deck main page uses the restored title and description', () => {
   const p = page('/steam-deck');
   assert.equal(p.title, COPY['/steam-deck'].title);
   assert.equal(p.description, COPY['/steam-deck'].description);
@@ -102,7 +102,7 @@ test('a Steam Deck country page title did not change', () => {
   assert.equal(page('/steam-deck/de').title, 'Steam Deck Stock in Germany: Out of stock');
 });
 
-test('the Steam Deck description fills the sold-in and in-stock counts', () => {
+test('the Steam Deck description is static and does not fill live counts', () => {
   const product = productById('steam-deck');
   const products = { 'steam-deck': {} };
   for (const cc of VALVE_SELLS) {
@@ -113,10 +113,10 @@ test('the Steam Deck description fills the sold-in and in-stock counts', () => {
   const html = renderProductPage(product, {}, doc, { prices: {} });
   const description = decode((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
   const sold = VALVE_SELLS.length - 1;
-  assert.equal(
-    description,
-    `Steam Deck OLED and LCD stock in the ${sold} countries Steam sells it, checked every 10 minutes. In stock in 2 of ${sold} at the last check. Free restock alert.`
-  );
+  assert.equal(description, COPY['/steam-deck'].description);
+  assert.doesNotMatch(description, /\{sold\}|\{inStock\}/);
+  assert.doesNotMatch(description, /In stock in \d+ of \d+/);
+  assert.ok(!description.includes(`${sold} countries`), description);
 });
 
 test('the dock title and meta use the 30-country restock-dates copy, without discontinued', () => {
