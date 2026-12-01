@@ -64,7 +64,8 @@ test('a country with some parts in stock never reads plain In stock', () => {
   assert.doesNotMatch(usRow, />In stock</);
 
   const us = read('valve-index/us.html');
-  assert.equal(pick(us, /<title>([^<]*)<\/title>/), 'Valve Index Stock in United States: 4 of 9 parts in stock');
+  // US is in the R6 country title test (Group A), so its title has no status.
+  assert.equal(pick(us, /<title>([^<]*)<\/title>/), 'Valve Index Stock in United States: Live Tracker');
   assert.match(pick(us, /<meta name="description" content="([^"]*)"/), /^Valve Index in United States: 4 of 9 parts in stock on the Steam Store\./);
   assert.match(text(us), /4 of 9 parts in stock/);
   assert.doesNotMatch(text(us), /it was in stock at the last check/);
