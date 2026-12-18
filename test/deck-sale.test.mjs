@@ -250,7 +250,6 @@ test('the new FAQ answers follow the current sale status', () => {
 });
 
 const descOf = (html) => decode((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
-const introOf = (html) => decode(((html.match(/<p class="intro">([\s\S]*?)<\/p>/) || [])[1] || '')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 test('the title and meta use the Marketing sale-status copy, and the H1 and intro stay as on main', () => {
   const date = formatDay(status.generatedAt);
