@@ -12,7 +12,9 @@ export async function onRequestGet(context) {
         let generatedAt = null;
         try {
           generatedAt = JSON.parse(meta).generatedAt;
-        } catch {}
+        } catch {
+          // Keep generatedAt null when status-meta is not JSON.
+        }
         if (generatedAt) {
           const rest = body.length > 2 ? `,${body.slice(1)}` : '}';
           return jsonResponse(`{"generatedAt":${JSON.stringify(generatedAt)}${rest}`, { cache: STATUS_CACHE });

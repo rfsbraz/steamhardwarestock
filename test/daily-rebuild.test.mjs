@@ -10,7 +10,7 @@ const page = (aside, body = 'In stock') => `<html><body><main><p>${body}</p>${as
 
 test('the Pages deploy also runs once a day so JSAUX prices stay fresh', () => {
   const on = workflow.slice(workflow.indexOf('\non:'), workflow.indexOf('\nconcurrency:'));
-  assert.match(on, /\n  schedule:\n    - cron: '\d+ \d+ \* \* \*'/);
+  assert.match(on, /\n {2}schedule:\n {4}- cron: '\d+ \d+ \* \* \*'/);
   assert.match(on, /workflow_dispatch:/);
   assert.match(on, /push:/);
 });

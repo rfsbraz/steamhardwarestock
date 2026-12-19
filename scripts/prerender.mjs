@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { PRODUCTS, REGIONS, VALVE_SELLS } from '../lib/products.mjs';
+import { PRODUCTS, REGIONS } from '../lib/products.mjs';
 import { renderProductPage, renderRegionPage, renderInfoPage, renderNotFoundPage, INFO_PAGES, productCards, CARD_SCRIPT } from '../lib/landing.mjs';
 import { CHECKED_REGIONS } from '../lib/steam.mjs';
 import { isIndexable, latestEvent, KOMODO_REGIONS } from '../lib/seo.mjs';

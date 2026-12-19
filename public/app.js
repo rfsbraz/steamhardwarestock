@@ -654,44 +654,6 @@ function createRegionCard(regionCode, productIds) {
   return card;
 }
 
-function createResultCard(productId, regionCode, result) {
-  const product = result ? result.product : getProduct(productId);
-  const region = getRegion(regionCode);
-  const status = result ? result.status : {
-    state: 'unknown',
-    label: 'Waiting',
-    reason: 'Not checked yet.'
-  };
-  const details = primaryDetails(result);
-  const card = document.createElement('article');
-  card.className = 'result-card';
-
-  card.innerHTML = `
-    <div class="result-top">
-      <div class="region-title">
-        <span class="region-code">${escapeHtml(product.name)}</span>
-        <span class="region-full-name">${escapeHtml(region.code)} - ${escapeHtml(region.name)}</span>
-      </div>
-      <span class="badge ${escapeHtml(status.state)}">${escapeHtml(status.label)}</span>
-    </div>
-    <div class="reason">${escapeHtml(status.reason)}</div>
-    <div class="detail-grid">
-      <div class="detail"><span>Inventory</span><span>${formatBoolean(details.inventory_available)}</span></div>
-      <div class="detail"><span>Purchasable</span><span>${formatBoolean(details.allow_purchase_in_country)}</span></div>
-      <div class="detail"><span>Pending</span><span>${formatBoolean(details.high_pending_orders)}</span></div>
-      <div class="detail"><span>Packages</span><span>${escapeHtml(formatPackageCount(result))}</span></div>
-      <div class="detail"><span>Delivery</span><span>${escapeHtml(formatDelivery(details))}</span></div>
-      <div class="detail"><span>Checked</span><span>${escapeHtml(result ? formatTime(result.checkedAt) : 'Never')}</span></div>
-    </div>
-    ${renderPackageModels(result)}
-    <div class="card-actions">
-      <a href="${escapeAttribute(result ? result.pageUrl : productPageUrl(product, regionCode))}" target="_blank" rel="noreferrer">Steam page</a>
-    </div>
-  `;
-
-  return card;
-}
-
 function updateSummary() {
   const productIds = [...state.selectedProducts];
   const regionCodes = [...state.selectedRegions];
@@ -734,7 +696,9 @@ function trackStartWatching() {
     const picked = state.products.map((product) => product.id).filter((id) => state.selectedProducts.has(id));
     if (!picked.length) return;
     window.gtag('event', 'alert_subscribe', { product: picked.join(','), channel: 'tab', source: 'homepage' });
-  } catch (_) {}
+  } catch {
+    // Tracking must never block the button.
+  }
 }
 
 async function startWatching() {
@@ -1145,7 +1109,9 @@ async function loadHistory() {
     seedChangelogFromHistory();
     renderResults();
     renderChangelog();
-  } catch {}
+  } catch {
+    // History is optional; keep the last known state on failure.
+  }
 }
 
 function seedChangelogFromHistory() {
@@ -1192,7 +1158,9 @@ function seedChangelogFromHistory() {
     .slice(0, CHANGELOG_MAX);
   try {
     localStorage.setItem(CHANGELOG_KEY, JSON.stringify(state.changeLog));
-  } catch {}
+  } catch {
+    // Private mode or full storage: keep the in-memory changelog only.
+  }
 }
 
 function formatStockHistory(key, isAvailable) {

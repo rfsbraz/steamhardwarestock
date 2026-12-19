@@ -25,6 +25,9 @@ jobs:
       - name: Check syntax
         run: npm run check
 
+      - name: Lint
+        run: npm run lint
+
       - name: Unit tests
         run: npm test
 

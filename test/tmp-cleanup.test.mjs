@@ -14,7 +14,7 @@ const OTHER_TESTS = readdirSync(path.join(root, 'test'))
 test('the test suite leaves nothing behind in TMPDIR', () => {
   const tmp = tmpDir('shs-cleanup-');
   // Drop NODE_TEST_CONTEXT so the child runs as its own test run, not as a subtest of this one.
-  const { NODE_TEST_CONTEXT, ...env } = process.env;
+  const { NODE_TEST_CONTEXT: _nodeTestContext, ...env } = process.env;
   execFileSync(process.execPath, ['--test', ...OTHER_TESTS], { cwd: root, env: { ...env, TMPDIR: tmp }, stdio: 'pipe' });
   assert.deepEqual(readdirSync(tmp), []);
 });

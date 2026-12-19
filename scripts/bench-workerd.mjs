@@ -51,7 +51,9 @@ const cpuNs = () => {
   for (const p of pids) {
     try {
       for (const task of readdirSync(`/proc/${p}/task`)) t += Number(readFileSync(`/proc/${p}/task/${task}/schedstat`, 'utf8').split(' ')[0]);
-    } catch {}
+    } catch {
+      // Skip tasks that vanish while we sample.
+    }
   }
   return t;
 };
